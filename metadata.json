@@ -1,0 +1,6 @@
+{
+  "name": "Noor & Mawadda",
+  "description": "An elegant, interactive Eid Mubarak greeting card and digital celebration space built to share affection and personalized wishes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

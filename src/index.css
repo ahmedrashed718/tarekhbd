@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+html {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+@theme {
+  --font-sans: "Tajawal", "Cairo", sans-serif;
+  --font-display: "Cairo", "Tajawal", serif;
+  --font-amiri: "Cairo", "Tajawal", serif;
+  --font-montserrat: "Montserrat", sans-serif;
+
+  --color-primary: #6a0109;
+  --color-primary-container: #8b1d1d;
+  --color-on-primary: #ffffff;
+  --color-on-primary-container: #ff9c94;
+  --color-secondary: #7b5455;
+  --color-secondary-container: #fecbcb;
+  --color-on-secondary-container: #7a5354;
+  --color-tertiary: #735c00;
+  --color-tertiary-container: #cca730;
+  --color-on-tertiary-container: #4f3d00;
+  --color-tertiary-fixed-dim: #e9c349;
+  --color-tertiary-fixed: #ffe088;
+  --color-background: #fef8f4;
+  --color-surface: #fef8f4;
+  --color-surface-dim: #ded9d5;
+  --color-surface-bright: #fef8f4;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f8f2ef;
+  --color-surface-container: #f3ede9;
+  --color-surface-container-high: #ede7e3;
+  --color-surface-container-highest: #e7e1de;
+  --color-on-surface: #1d1b19;
+  --color-on-surface-variant: #58413f;
+  --color-outline: #8b716e;
+  --color-outline-variant: #dfbfbc;
+}
+
+@layer utilities {
+  .glass-card {
+    background: rgba(255, 255, 255, 0.96);
+    will-change: transform;
+  }
+
+  @media (min-width: 768px) {
+    .glass-card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+    }
+  }
+
+  .text-gradient-gold {
+    background: linear-gradient(135deg, #735c00 0%, #e9c349 50%, #735c00 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+  }
+
+  .hero-vignette {
+    background: radial-gradient(circle at center, transparent 0%, rgba(29, 27, 25, 0.35) 100%);
+  }
+
+  .arabesque-texture {
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0l2.5 7.5L40 10l-7.5 2.5L30 20l-2.5-7.5L20 10l7.5-2.5L30 0zm0 40l2.5 7.5L40 50l-7.5 2.5L30 60l-2.5-7.5L20 50l7.5-2.5L30 40z' fill='%23735c00' fill-opacity='0.03'/%3E%3C/svg%3E");
+  }
+
+  /* Shimmer animations */
+  @keyframes shimmer {
+    0%, 100% { opacity: 0.3; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.2); }
+  }
+
+  .star-shimmer {
+    background: white;
+    border-radius: 50%;
+    filter: blur(1px);
+    will-change: transform, opacity;
+  }
+
+  .petal {
+    position: fixed;
+    pointer-events: none;
+    z-index: 5;
+    background: radial-gradient(circle at center, #ffb3ad 0%, transparent 80%);
+    border-radius: 50% 0 50% 50%;
+    will-change: transform, opacity;
+  }
+
+  /* Typewriter caret animation */
+  .typewriter-text::after {
+    content: '|';
+    animation: blink 0.7s infinite;
+    color: #e9c349;
+    margin-right: 2px;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  /* Premium Romantic Glows & Stickers */
+  .sticker-glow {
+    box-shadow: 0 15px 35px -5px rgba(106, 1, 9, 0.12), 0 10px 20px -6px rgba(223, 191, 188, 0.35);
+  }
+
+  .romantic-glow {
+    position: relative;
+  }
+  .romantic-glow::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    background: linear-gradient(135deg, #ffc5c2 0%, #ffe088 100%);
+    border-radius: inherit;
+    z-index: -1;
+    filter: blur(6px);
+    opacity: 0.35;
+    will-change: opacity;
+  }
+
+  @keyframes heart-pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+  }
+  .animate-heart-pulse {
+    animation: heart-pulse 2s infinite ease-in-out;
+  }
+
+  /* Hide scrollbar for Chrome, Safari and Opera */
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  /* Hide scrollbar for IE, Edge and Firefox */
+  .hide-scrollbar {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+  }
+
+  @keyframes bounce-horizontal {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(4px); }
+  }
+  .animate-bounce-horizontal {
+    animation: bounce-horizontal 1.5s infinite ease-in-out;
+  }
+}
